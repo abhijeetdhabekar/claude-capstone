@@ -1,0 +1,2 @@
+# Skill: MERN Architecture Validator
+- **Description:** Validates that proposed MERN architectures include Mongoose models with proper compound indexes, Express REST endpoints with JWT middleware, and React Context state flows.

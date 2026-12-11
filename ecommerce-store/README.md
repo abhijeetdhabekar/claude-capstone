@@ -12,9 +12,10 @@ Full-stack e-commerce store with authentication, product catalog, cart, checkout
 - **Shopping Cart** — persisted in localStorage, quantity control
 - **Checkout Page** — shipping address form, payment method, live order summary (tax + shipping)
 - **Order History** — per-user order list + detailed order view
+- **Wishlist** — save products from the listing or details page, manage them on a protected `/wishlist` page (logged-in users, max 100 items)
 - **Admin Product Management** — create/edit/delete products via modal form
 - **Admin Order Management** — view all orders, update status/payment
-- **MongoDB Integration** — Mongoose models for User, Product, Order
+- **MongoDB Integration** — Mongoose models for User, Product, Order, Wishlist
 - **Responsive React UI** — mobile-friendly brutalist design system (custom CSS, no framework)
 
 ## Tech Stack
@@ -32,7 +33,7 @@ Full-stack e-commerce store with authentication, product catalog, cart, checkout
 ecommerce/
 ├── server/                 # Express + MongoDB API
 │   ├── config/              # DB connection, JWT helper, seed script
-│   ├── controllers/         # Route logic (auth, product, order)
+│   ├── controllers/         # Route logic (auth, product, order, wishlist)
 │   ├── middleware/          # Auth guard, error handler
 │   ├── models/               # Mongoose schemas
 │   ├── routes/                # Express routers
@@ -43,7 +44,7 @@ ecommerce/
     ├── src/
     │   ├── api/               # Axios instance
     │   ├── components/        # Header, Footer, ProductCard, guards...
-    │   ├── context/           # AuthContext, CartContext
+    │   ├── context/           # AuthContext, CartContext, WishlistContext
     │   ├── pages/              # Home, Product, Cart, Checkout, Orders, Admin...
     │   ├── styles/              # Global brutalist CSS
     │   ├── App.jsx
@@ -97,7 +98,7 @@ API runs at **http://localhost:5000** — health check at `GET /api/health`.
 
 ### 2. Frontend Setup
 
-Open a **second terminal**:
+Open a **second terminal** after starting the backend:
 
 ```bash
 cd client
@@ -105,7 +106,7 @@ npm install
 cp .env.example .env
 ```
 
-The default `.env` already points to `http://localhost:5000/api` — change `VITE_API_URL` only if your backend runs elsewhere.
+In development, the Vite server proxies `/api` requests to the backend port configured by `PORT` in `server/.env` (default: `5000`). This also works when opening the frontend from another device on your LAN, because the browser sends requests to the frontend host rather than its own `localhost`.
 
 ```bash
 npm run dev
@@ -138,7 +139,7 @@ Frontend runs at **http://localhost:5173**.
 
 | Variable        | Description                    |
 |-----------------|----------------------------------|
-| `VITE_API_URL`  | Base URL of the backend API       |
+| `VITE_API_URL`  | Backend API base URL (defaults to `/api`; use the deployed API URL in production) |
 
 ## Production Build
 
@@ -169,6 +170,20 @@ With `NODE_ENV=production` set on the server, `server.js` automatically serves t
 | GET    | `/api/orders/:id`                         | Private       | Single order (owner or admin)            |
 | GET    | `/api/orders`                              | Admin         | All orders                                |
 | PUT    | `/api/orders/:id/status`                    | Admin         | Update order status/payment                |
+| GET    | `/api/wishlist`                              | Private       | List my saved products (newest first, max 100) |
+| POST   | `/api/wishlist/:productId`                    | Private       | Save a product (idempotent; 201 new, 200 already saved) |
+| DELETE | `/api/wishlist/:productId`                     | Private       | Remove a saved product (idempotent)         |
+
+Wishlist writes are limited to 60 per minute per user (`WISHLIST_RATE_LIMIT_MAX` overrides it).
+
+## Testing
+
+```bash
+cd server && npm test     # Jest + Supertest against an in-memory MongoDB (no .env or real DB needed)
+cd client && npm test     # Vitest + React Testing Library
+```
+
+The first backend run downloads a MongoDB binary for `mongodb-memory-server`.
 
 ## Notes
 

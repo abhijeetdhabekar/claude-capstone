@@ -7,6 +7,7 @@ const connectDB = require('./db');
 const User = require('../models/User');
 const Product = require('../models/Product');
 const Order = require('../models/Order');
+const Wishlist = require('../models/Wishlist');
 
 const sampleProducts = [
   {
@@ -125,6 +126,7 @@ const seedData = async () => {
 
     console.log('Clearing existing data...');
     await Order.deleteMany();
+    await Wishlist.deleteMany();
     await Product.deleteMany();
     await User.deleteMany();
 

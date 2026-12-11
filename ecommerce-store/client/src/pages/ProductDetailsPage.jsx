@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import Message from '../components/Message';
+import WishlistButton from '../components/WishlistButton';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -113,14 +114,17 @@ export default function ProductDetailsPage() {
               </div>
             )}
 
-            <button
-              className="btn btn-primary btn-block"
-              style={{ marginTop: 16 }}
-              disabled={product.countInStock === 0}
-              onClick={handleAddToCart}
-            >
-              {added ? 'Added ✓' : 'Add to Cart'}
-            </button>
+            <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
+              <button
+                className="btn btn-primary btn-block"
+                style={{ flex: 1 }}
+                disabled={product.countInStock === 0}
+                onClick={handleAddToCart}
+              >
+                {added ? 'Added ✓' : 'Add to Cart'}
+              </button>
+              <WishlistButton product={product} className="wishlist-btn-lg" />
+            </div>
           </div>
         </div>
       </div>

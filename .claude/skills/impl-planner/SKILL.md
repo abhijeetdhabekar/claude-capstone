@@ -1,0 +1,2 @@
+# Skill: Implementation Plan Validator
+- **Description:** Validates that implementation plans are sequenced logically from backend data models and controllers to frontend service layers, context hooks, and UI components.
