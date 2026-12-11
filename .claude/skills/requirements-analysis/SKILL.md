@@ -1,0 +1,2 @@
+# Skill: Requirements Validator
+- **Description:** Validates that requirements documents contain clear user stories, functional requirements, non-functional security constraints, and Given/When/Then acceptance criteria.

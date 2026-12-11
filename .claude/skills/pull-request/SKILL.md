@@ -1,0 +1,2 @@
+# Skill: PR Description Validator
+- **Description:** Validates that PR descriptions include all 5 required sections (Summary, Changes Made, Test Evidence, Known Limitations, Reviewer Checklist) and a reviewer tick-list.

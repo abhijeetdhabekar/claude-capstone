@@ -1,0 +1,2 @@
+# Skill: Verification Report Validator
+- **Description:** Validates that verification reports contain passing test suite evidence for both happy paths and edge cases (authentication failures, missing products).

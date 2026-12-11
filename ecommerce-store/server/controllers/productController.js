@@ -1,5 +1,6 @@
 const asyncHandler = require('express-async-handler');
 const Product = require('../models/Product');
+const Wishlist = require('../models/Wishlist');
 
 // @desc    Get all products (search, filter, pagination)
 // @route   GET /api/products
@@ -129,6 +130,14 @@ const deleteProduct = asyncHandler(async (req, res) => {
   }
 
   await product.deleteOne();
+
+  // Best-effort: remove wishlist rows for this product; never fail the admin delete
+  try {
+    await Wishlist.deleteMany({ product: product._id });
+  } catch (err) {
+    console.error(`Wishlist cleanup failed for product ${product._id}: ${err.message}`);
+  }
+
   res.json({ success: true, message: 'Product removed' });
 });
 
