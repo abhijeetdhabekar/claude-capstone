@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **APPROVED** by human reviewer on 2026-12-05 (HITL gate, release engineering). No commit, push or PR has been made; those need a separate explicit request. |
+| Status | **APPROVED** by human reviewer on 2026-12-05 (HITL gate, release engineering). Branch pushed in commit `e39d261`; PR opened on 2026-12-11 with explicit human approval. |
 | Merge | `implementation-plan` into `main` (single working branch by decision) |
 | Jira | Epic [EPMCDMETST-74639](https://jiraeu.epam.com/browse/EPMCDMETST-74639) Wishlist & Saved Items; stories [EPMCDMETST-74642](https://jiraeu.epam.com/browse/EPMCDMETST-74642) (API, 8 pts) and [EPMCDMETST-74643](https://jiraeu.epam.com/browse/EPMCDMETST-74643) (UI, 5 pts). Gap G-01, theme T-01. |
 | Size | 14 modified files (+262 / -146, lockfiles excluded), 27 new source, test and config files (12 server, 15 client), 91 automated tests |

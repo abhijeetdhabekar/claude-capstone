@@ -1,2 +1,7 @@
 # Local MCP server config contains personal access tokens
 .mcp.json
+
+# Local environment files hold real credentials; commit only the .example templates
+.env
+.env.*
+!.env.example
