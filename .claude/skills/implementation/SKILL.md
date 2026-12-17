@@ -5,6 +5,8 @@ description: Implements approved implementation tasks incrementally, with tests,
 
 # Implementation Process
 
+Follow the [SDLC workflow project rule](../../CLAUDE.md) for implementation and approval rules.
+
 1. Select the highest-priority task whose dependencies are complete.
 2. Confirm its acceptance criteria and affected files.
 3. Inspect existing code before making changes.
@@ -23,3 +25,11 @@ description: Implements approved implementation tasks incrementally, with tests,
 - Use `Not Found` for unknown generated documentation fields when required by the approved requirements.
 - Do not fabricate test results or completion status.
 
+# Implementation Notes
+Save to `implementation-notes.md` with:
+- Completed task IDs
+- Summary of changes
+- Files added or modified
+- Tests and commands executed
+- Actual results
+- Outstanding blockers and incomplete tasks

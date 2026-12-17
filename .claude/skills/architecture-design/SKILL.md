@@ -1,8 +1,10 @@
 ---
 name: architecture-design
-description: Develop high-level architectures from approved requirements, including component responsibilities, technology decisions, diagrams, data flow, and risks. Validates that proposed MERN architectures include Mongoose models with proper compound indexes (`userId` + `productId`), Express REST endpoints with JWT middleware, and React Context state flows.
+description: Develop high-level architectures from approved requirements, including component responsibilities, technology decisions, diagrams, data flow, and risks.
 
 # Architecture Design
+
+Follow the [SDLC workflow project rule](../../CLAUDE.md) for verification and evidence rules. for artifact and approval rules.
 
 1. Extract functional requirements, non-functional requirements, acceptance criteria, constraints, and dependencies from the approved requirements document.
 2. Inspect the repository to identify existing components, frameworks, integrations, and architectural conventions.
@@ -17,13 +19,18 @@ description: Develop high-level architectures from approved requirements, includ
 
 # Required Output Sections
 
-- Purpose and scope
+- Architecture overview and objectives
+- Requirements and constraints
+- Existing system context
+- Proposed architecture
 - Component responsibilities
-- Persistence model recommendation
-- API surface recommendation
-- Data-flow
+- Technology choices and rationale
 - Component diagram
-- Date handling, validation, and error strategy
-- Existing application integration points
+- Data-flow diagram
+- Security and error-handling considerations
+- Dependencies and integration points
+- Risks, trade-offs, and assumptions
+- Requirements-to-components traceability
+- Approval status and unresolved decisions
 
 Do not invent technical facts or introduce requirements without justification. Mark unavailable information as `Not Found`.

@@ -1,9 +1,11 @@
 ---
 name: code-review
-description: Reviews code changes for correctness, security(JWT/IDOR), error handling, coverage,  DRY principles, clarity, duplication, dependency safety, workflow configuration externalization, and AI-generated PR identification. 
+description: Reviews code changes for correctness, security, error handling, coverage, clarity, duplication, and dependency safety.
 ---
 
 # Review Checklist
+
+Follow the [SDLC workflow project rule](../../CLAUDE.md) for artifact and review rules.
 
 ## 1. Correctness
 - Does each component behave as specified in `requirements.md`?
@@ -45,11 +47,25 @@ description: Reviews code changes for correctness, security(JWT/IDOR), error han
 - If no baseline diff is available, state that review is Blocked/Not Verified for diff scope.
 - Mark repository-inapplicable checks Not Applicable with a brief rationale.
 
+# Finding Format
+For each finding, record:
+- Finding ID: CR-001, CR-002, etc.
+- Severity: Critical, High, Medium, or Low
+- Review area
+- File and line reference, when available
+- Evidence
+- Impact
+- Recommended fix
+- Status: Open, Resolved, Accepted, or Deferred
 
 # Required Output
 Create `code-review.md` containing:
-1. Scope and outcome 
-2. Findings
-3. Detailed recommendations
-4. Checklist notes
-5. Review disposition
+1. Review scope and commit/diff inspected
+2. Summary and review recommendation
+3. Checklist results for all seven areas
+4. Findings table
+5. Positive observations
+6. Unresolved risks and limitations
+7. Final status: Approved, Changes Requested, or Blocked
+
+Use `Not Verified` when a check could not be performed. Do not treat missing evidence as a pass.

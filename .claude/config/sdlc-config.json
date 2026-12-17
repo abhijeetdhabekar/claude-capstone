@@ -4,26 +4,26 @@
 
   "paths": {
     "artifactRoot": ".claude/sdlc-artifacts",
-    "artifactDirPattern": ".claude/sdlc-artifacts/<RUN_ID>/",
+    "artifactDirPattern": ".claude/sdlc-artifacts/<RUN_ID>",
     "sessionFile": "workflow-session.json"
   },
 
   "git": {
     "targetBranch": "main",
     "remote": "origin",
-    "branchPattern": "feature/<RUN_ID>",
+    "workingBranch": "implementation-plan/<RUN_ID>",
     "repeatRunSuffix": "-<N>"
   },
 
   "stages": [
-    { "order": 1, "id": "requirements",        "name": "Requirements Analysis",   "agent": "requirement-analyst",    "artifact": "requirements.md" },
-    { "order": 2, "id": "architecture",        "name": "Architecture Design",     "agent": "architecture-agent",     "artifact": "architecture.md" },
-    { "order": 3, "id": "designReview",        "name": "Design Review",           "agent": "design-review-agent",    "artifact": "design-review.md" },
-    { "order": 4, "id": "implementationPlan",  "name": "Implementation Planning", "agent": "implementation-planner", "artifact": "impl-plan.md" },
-    { "order": 5, "id": "implementation",      "name": "Implementation",          "agent": "implementation-agent",   "artifact": "implementation-notes.md" },
-    { "order": 6, "id": "codeReview",          "name": "Code Review",             "agent": "code-review-agent",      "artifact": "code-review.md" },
-    { "order": 7, "id": "verification",        "name": "Verification",            "agent": "verification-agent",     "artifact": "verification-report.md" },
-    { "order": 8, "id": "pullRequest",         "name": "Pull Request Preparation","agent": "pr-agent",               "artifact": "pr-summary.md" }
+    { "order": 1, "id": "requirements",        "name": "Requirements Analysis",   "agent": "requirements-analyst",    "artifact": "requirements.md" },
+    { "order": 2, "id": "architecture",        "name": "Architecture Design",     "agent": "architect",               "artifact": "architecture.md" },
+    { "order": 3, "id": "designReview",        "name": "Design Review",           "agent": "design-reviewer",         "artifact": "design-review.md" },
+    { "order": 4, "id": "implementationPlan",  "name": "Implementation Planning", "agent": "implementation-planner",  "artifact": "impl-plan.md" },
+    { "order": 5, "id": "implementation",      "name": "Implementation",          "agent": "implementation",          "artifact": "implementation-notes.md" },
+    { "order": 6, "id": "codeReview",          "name": "Code Review",             "agent": "code-reviewer",           "artifact": "code-review.md" },
+    { "order": 7, "id": "verification",        "name": "Verification",            "agent": "qa-engineer",             "artifact": "verification-report.md" },
+    { "order": 8, "id": "pullRequest",         "name": "Pull Request Preparation","agent": "PR-agent",                "artifact": "pr-description.md" }
   ],
 
   "statuses": {

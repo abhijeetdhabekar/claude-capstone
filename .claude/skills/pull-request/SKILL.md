@@ -1,9 +1,11 @@
 ---
 name: pull-request
-description: Prepares a review-ready, AI-identified Pull Request with a description, changelog entry, test evidence, and reviewer checklist.
+description: Prepares a review-ready Pull Request description, changelog entry, test evidence, and reviewer checklist.
 ---
 
 # PR Preparation Process
+
+Follow the [SDLC workflow project rule](../../CLAUDE.md) for GitHub MCP and authorization rules.
 
 1. Validate implementation and verification artifacts.
 2. Inspect actual repository changes.
@@ -15,13 +17,6 @@ description: Prepares a review-ready, AI-identified Pull Request with a descript
 8. Generate a reviewer checklist.
 9. Follow existing changelog conventions; if none exist, propose an entry without inventing release details.
 10. Validate that the PR description matches the actual diff.
-
-# PR Title and Labels
-
-- Begin the title with the configured AI-generated title prefix, followed by a concise change summary.
-- Apply the configured AI-generated label to the PR.
-- Include the proposed title and label in the PR preparation artifact and verify both on the created PR.
-- Do not create the PR if either configured marker cannot be applied.
 
 # Required PR Description
 
@@ -53,16 +48,21 @@ Generate a Markdown tick-list covering:
 - Describe only verified changes.
 - Do not invent version numbers, release dates, or unreleased features.
 
-# Required Output: pr-description.md
+# AI-Generated PR Identification
+Read `.claude/config/sdlc-config.json` → `pullRequest.aiGenerated`. When `enabled`, the PR must be clearly identifiable as AI-generated:
+- Title starts with `titlePrefix` (see `titlePattern`).
+- PR carries all `labels`.
+- Description has a `bodyDisclosureHeading` section with `requireHumanReviewNote`, names Claude Code and the responsible agent, and ends with `bodyFooter`; commits end with `commitTrailer`.
+Record the exact title and labels in `pr-summary.md`, and mark them `Not Verified` until read back from the created PR.
 
-Create `pr-description.md` with:
-- Summary
-- Changes Made
-  - Frontend
-  - Backend
-- Test Evidence
-- Known Limitations
-- Reviewer Checklist
+# Required Output
+Save `pr-summary.md` with:
+1. PR title (including the AI-generated prefix) and labels
+2. Complete PR description
+3. Changelog entry
+4. Reviewer checklist
+5. Source branch and target branch, when verified
+6. Readiness status and outstanding blockers
 
 Use `Not Verified` where evidence is unavailable. Do not invent a PR URL or claim a PR was created unless confirmed.
 Preparation, approval of a draft, commit, push, and PR creation are separate actions. Obtain explicit authorization for each repository-changing action; report the confirmed PR URL/status only after successful creation.

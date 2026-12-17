@@ -1,41 +1,51 @@
 ---
 name: impl-planner
-description: Creates prioritized, dependency-ordered implementation plans from approved requirements and architecture.Validates that implementation plans are sequenced logically from backend data models and controllers to frontend service layers, context hooks, and UI components.
+description: Creates prioritized, dependency-ordered implementation plans from approved requirements and architecture.
+---
 ---
 
 # Planning Process
 
+Follow the [SDLC workflow project rule](../../CLAUDE.md) for planning and approval rules.
+
 1. Extract requirements, components, constraints, and design decisions.
 2. Inspect the repository to identify affected files and existing dependencies.
-3. Define dependencies and blockers explicitly, including each blocker's exact prerequisite and unblocking condition. Do not treat a deferrable risk as a blocker by default.
-4. Identify testing and documentation tasks.
-5. Verify traceability to requirements and architecture, including tests and documentation work.
+3. Break work into small, independently verifiable tasks.
+4. Assign IDs: `TASK-001`, `TASK-002`, and so on.
+5. Prioritize tasks as P0, P1, or P2.
+6. Define dependencies and blockers explicitly, including each blocker's exact prerequisite and unblocking condition. Do not treat a deferrable risk as a blocker by default.
+7. Include acceptance criteria for each task.
+8. Identify testing and documentation tasks.
+9. Verify traceability to requirements and architecture, including tests and documentation work.
 
 # Required Output: impl-plan.md
 
-## 1. Plan Basis
-Approved requirements, Approved architecture, Supporting design and security decisions, Key design decisions carried forward.
+## 1. Context
+Jira issue, requirements source, architecture source.
 
-## 2. Pre-Implementation Gate
-Repository conflicts, Missing technical decisions, Database capabilities, Required maintainer approvals, Exit criteria.
+## 2. Task Breakdown
+Include a table with:
 
-## 3. Backend Data and API Layer
-Task summary table, Individual task descriptions, Acceptance criteria, Phase gate.
+| Task ID | Priority | Task | Affected Files | Dependencies | Acceptance Criteria | Status |
+|---|---|---|---|---|---|---|
 
-## 4. Frontend State and Service Layer
-Task summary table, Individual task descriptions, Acceptance criteria, Phase gate.
+## 3. Dependency Order
+List tasks in execution order.
 
-## 5. Frontend UI Components
-Task summary table, Individual task descriptions, Acceptance criteria, Phase gate.
+## 4. Blocked Tasks
+For each blocked task, state the blocking task and the condition required to unblock it.
 
-## 6. Integration
-Integration tasks, if applicable, Dependencies, Failure handling, Acceptance criteria.
+## 5. Testing Strategy
+Identify unit, integration, and relevant edge-case tests.
 
-## 7. Testing and Verification
-Test infrastructure, Backend testing, Frontend testing, End-to-end testing, Final verification, Final gate.
+## 6. Requirement Traceability
+Map requirement IDs to implementation task IDs.
 
-## 8. Implementation Readiness
-Dependency validation, Parallel work opportunities, Outstanding risks, Approval status.
+## 7. Risks and Assumptions
+Record verified risks, assumptions, and unresolved questions.
+
+## 8. Approval and Readiness
+Record whether the plan is draft, awaiting approval, approved, or superseded. Plan creation is not approval.
 
 # Rules
 - Dependencies must reference valid task IDs.

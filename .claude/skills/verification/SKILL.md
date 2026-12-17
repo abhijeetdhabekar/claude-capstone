@@ -1,9 +1,11 @@
 ---
 name: verification
-description: Verifies implementation behavior, test coverage, error handling, and generated documentation quality. Validates that verification reports contain passing test suite evidence for both happy paths and edge cases (authentication failures, missing products).
+description: Verifies implementation behavior, test coverage, error handling, and generated documentation quality.
 ---
 
 # Verification Process
+
+Follow the [SDLC workflow project rule](../../CLAUDE.md) for verification and evidence rules.
 
 ## 1. Test Discovery
 - Inspect existing unit and integration tests.
@@ -47,13 +49,30 @@ An approved waiver permits continuation only where the workflow allows it; it do
 Not Applicable checks do not block a ticket when their applicability rationale and repository evidence are recorded. A missing tool is Blocked/Not Verified only when that tool is required for the approved scope or an explicit merge gate.
 
 # Required Output: verification-report.md
-Create `verification-report.md` with:
-- Scope
-- Test coverage
-- Commands and captured output
-  - Backend
-  - Frontend
-  - Production build
-- Result and limitations
 
+## 1. Verification Summary
+Overall status and scope.
 
+## 2. Environment
+Relevant tools, dependencies, and limitations.
+
+## 3. Commands Executed
+Command, purpose, exit code, and actual result.
+
+## 4. Unit Test Results
+Results and uncovered cases.
+
+## 5. Integration Test Results
+Results and environmental blockers.
+
+## 6. Documentation Quality Checks
+Source accuracy, section preservation, formatting, and determinism.
+
+## 7. Security and Error-Handling Checks
+Secret exclusion, input validation, and failure scenarios.
+
+## 8. Outstanding Issues
+Failures, blockers, and unverified checks.
+
+## 9. Final Verdict
+Verified, Failed, or Blocked, with justification.
