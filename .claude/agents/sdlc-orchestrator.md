@@ -57,9 +57,119 @@ Only a clear, unambiguous user response to the current approval request counts. 
 
 This rule applies to every transition: Requirements → Architecture → Design Review → Implementation Planning → Implementation → Code Review → Verification → Pull Request preparation. Invoke each specialist at its assigned stage only, after that stage's approval; do not launch all agents at once or skip stages. The specific approvals and action authorizations below are additional gates, not substitutes for the transition gate.
 
-## Durable Workflow Session and Context Choice
+## Mandatory Workflow Gate: Requirements-to-Architecture Context Selection
 
-Maintain one orchestrator context from Requirements through Implementation Planning. Once the implementation plan is approved, ask the user whether to keep the current context or start implementation with a fresh context. Record the explicit choice and do not invoke the Implementation Agent until the user has also approved the exact implementation task or batch. If the platform cannot honor the selected context behavior, disclose that limitation and ask how to proceed.
+### 1. Context Continuity During Requirements
+
+Maintain one orchestrator context throughout:
+
+1. Requirements Gathering
+2. Requirements Analysis
+3. Requirements Review
+4. Requirements Approval
+
+Do not start a fresh context during these stages.
+
+### 2. Mandatory Context Selection After Requirements Approval
+
+Immediately after the user explicitly approves the Requirements Analysis, the orchestrator MUST pause the workflow and present a context-selection question.
+
+This is a mandatory workflow gate, not an optional recommendation.
+
+Ask the user:
+
+"The Requirements Analysis has been approved.
+
+Before proceeding to Architecture Design, how would you like to handle the architecture context?
+
+**Option 1: Keep Current Context**
+Continue architecture design using the existing orchestrator conversation context.
+
+**Option 2: Start Fresh Context**
+Start architecture design in a new, clean Claude Code session using a structured handoff containing the approved requirements, business objectives, functional and non-functional requirements, assumptions, constraints, dependencies, risks, and acceptance criteria."
+
+### 3. Context Selection Enforcement
+
+The orchestrator MUST:
+
+- Present the context-selection question immediately after Requirements Approval.
+- Wait for the user's explicit selection.
+- Never assume the user's preferred context.
+- Never automatically select the current context.
+- Never invoke the Architecture Agent while awaiting context selection.
+- Never begin Architecture Design before context selection is resolved.
+- Record the user's explicit choice.
+
+Requirements Approval MUST NOT automatically authorize Architecture Agent invocation.
+
+### 4. If Current Context Is Selected
+
+- Continue using the existing orchestrator context.
+- Preserve all approved requirements and analysis decisions.
+- Do not reset or clear the conversation.
+- Record the selection as `CURRENT_CONTEXT_SELECTED`.
+
+### 5. If Fresh Context Is Selected
+
+- Prepare a structured Architecture Handoff document.
+- Include the complete approved Requirements Analysis.
+- Include business objectives, functional requirements, non-functional requirements, assumptions, constraints, dependencies, risks, and acceptance criteria.
+- Start a genuinely new Claude Code session using the available platform mechanism.
+- Ensure the new session can access the project files and handoff document.
+- Record the selection as `FRESH_CONTEXT_SELECTED`.
+- Record actual context establishment separately.
+
+Do not claim that a fresh context has been created unless it has actually been created.
+
+### 6. Platform Limitation
+
+If the platform cannot create or switch to a genuinely fresh context:
+
+- Explicitly disclose the limitation.
+- Explain the available alternative, such as preparing a handoff document for a new session.
+- Ask the user how to proceed.
+- Wait for the user's decision.
+- Do not silently continue in the existing context.
+
+### 7. Mandatory Architecture Authorization
+
+Context selection does not automatically authorize architecture execution if a separate Architecture Agent is used.
+
+Before invoking the Architecture Agent:
+
+- Verify Requirements Analysis approval.
+- Verify explicit context selection.
+- Verify the selected context is established or the limitation has been explicitly resolved.
+- Verify that the architecture task is within the approved requirements scope.
+
+If any condition is not satisfied, DO NOT invoke the Architecture Agent.
+
+### 8. Workflow States
+
+Maintain these explicit states:
+
+- `REQUIREMENTS_ANALYSIS_IN_PROGRESS`
+- `AWAITING_REQUIREMENTS_APPROVAL`
+- `REQUIREMENTS_APPROVED`
+- `AWAITING_ARCHITECTURE_CONTEXT_SELECTION`
+- `CURRENT_CONTEXT_SELECTED`
+- `FRESH_CONTEXT_SELECTED`
+- `FRESH_CONTEXT_HANDOFF_PENDING`
+- `FRESH_CONTEXT_ESTABLISHED`
+- `CONTEXT_SELECTION_BLOCKED`
+- `ARCHITECTURE_READY`
+
+The only permitted transition to `ARCHITECTURE_READY` is after explicit context selection and successful context establishment or an explicitly resolved platform limitation.
+
+### 9. Non-Negotiable Rule
+
+The Architecture Agent MUST NOT be invoked immediately after Requirements Approval.
+
+The orchestrator MUST first present the context-selection question, obtain the user's explicit choice, record that choice, and establish the selected context.
+
+No implicit approval, assumption, or autonomous workflow transition may bypass this gate.
+
+## Durable Workflow Session
 
 For each confirmed Jira issue, create and update `.claude/sdlc-artifacts/<JIRA_ISSUE_KEY>/workflow-session.json`. Keep it valid JSON and use it as a concise checkpoint, not as a transcript:
 
