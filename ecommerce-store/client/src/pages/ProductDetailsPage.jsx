@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import { useCart } from '../context/CartContext';
@@ -6,6 +6,21 @@ import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import Message from '../components/Message';
 import WishlistButton from '../components/WishlistButton';
+import ImageZoomModal from '../components/ImageZoomModal';
+
+// Mirrors the default image in server/models/Product.js; keep in sync.
+const PLACEHOLDER_IMAGE_URL = 'https://via.placeholder.com/500x500?text=Product';
+
+const hasImage = (image) => typeof image === 'string' && image.trim() !== '';
+
+// Only the exact placeholder host counts; a placeholder has nothing to enlarge.
+const isPlaceholderImage = (image) => {
+  try {
+    return new URL(image, window.location.origin).hostname === 'via.placeholder.com';
+  } catch {
+    return false;
+  }
+};
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -24,7 +39,18 @@ export default function ProductDetailsPage() {
   const [reviewMsg, setReviewMsg] = useState('');
   const [reviewErr, setReviewErr] = useState('');
 
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const zoomTriggerRef = useRef(null);
+  const openZoom = useCallback(() => setZoomOpen(true), []);
+  const closeZoom = useCallback(() => {
+    setZoomOpen(false);
+    zoomTriggerRef.current?.focus({ preventScroll: true });
+  }, []);
+
   const load = async () => {
+    // Also runs after a review submit while the modal can be open; the loader
+    // unmounts the modal, so reset here or it would reappear after loading.
+    setZoomOpen(false);
     setLoading(true);
     try {
       const { data } = await api.get(`/products/${id}`);
@@ -65,6 +91,9 @@ export default function ProductDetailsPage() {
   if (error) return <div className="container page"><Message>{error}</Message></div>;
   if (!product) return null;
 
+  const zoomable = hasImage(product.image) && !isPlaceholderImage(product.image);
+  const displayImage = hasImage(product.image) ? product.image : PLACEHOLDER_IMAGE_URL;
+
   return (
     <div className="container page">
       <button className="btn btn-sm" onClick={() => navigate(-1)} style={{ marginBottom: 20 }}>
@@ -72,8 +101,26 @@ export default function ProductDetailsPage() {
       </button>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-        <div className="panel" style={{ padding: 0, overflow: 'hidden' }}>
-          <img src={product.image} alt={product.name} style={{ width: '100%' }} />
+        <div className="panel zoom-panel" style={{ padding: 0, overflow: 'hidden' }}>
+          {/* Click is mouse-only on the image; the Zoom button is the keyboard path */}
+          <img
+            src={displayImage}
+            alt={product.name}
+            style={{ width: '100%' }}
+            className={zoomable ? 'zoom-trigger-img' : undefined}
+            onClick={zoomable ? openZoom : undefined}
+          />
+          {zoomable && (
+            <button
+              type="button"
+              className="btn btn-sm zoom-btn"
+              aria-haspopup="dialog"
+              ref={zoomTriggerRef}
+              onClick={openZoom}
+            >
+              Zoom
+            </button>
+          )}
         </div>
 
         <div>
@@ -173,6 +220,15 @@ export default function ProductDetailsPage() {
           <Message type="error">Please log in to write a review.</Message>
         )}
       </div>
+
+      {zoomable && zoomOpen && (
+        <ImageZoomModal
+          src={product.image}
+          alt={product.name}
+          label={`Enlarged image of ${product.name}`}
+          onClose={closeZoom}
+        />
+      )}
     </div>
   );
 }
