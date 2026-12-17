@@ -1,0 +1,14 @@
+# Local MCP server config contains personal access tokens
+.mcp.json
+
+# Local environment files hold real credentials; commit only the .example templates
+.env
+.env.*
+!.env.example
+*.token
+secrets/
+credentials*.json
+.claude/settings.local.json
+
+# Legacy workflow output location (artifacts now live in .claude/sdlc-artifacts/ and are committed)
+.claude/sdlc-artifacts/
